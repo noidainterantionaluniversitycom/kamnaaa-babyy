@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffb3b3 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            width: 90%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+            margin: 20px auto;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63031;
+        }
+
+        h1 { font-size: 2.5em; }
+        h2 { font-size: 2em; }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            border: 2px solid #ff7675;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+        }
+
+        button {
+            background-color: #ff7675;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background-color: #d63031;
+            transform: scale(1.05);
+        }
+
+        .rose-img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        /* Quiz Grid */
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-card {
+            border: 2px solid #ffe6e6;
+            border-radius: 15px;
+            padding: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .option-card.selected {
+            border-color: #d63031;
+            background-color: #ffe6e6;
+            transform: scale(1.02);
+        }
+
+        /* Color Options */
+        .color-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .color-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .color-btn.selected { border-color: #333; transform: scale(1.1); }
+        
+        /* Two Column Layout */
+        .split-layout {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            text-align: left;
+        }
+
+        .split-layout img {
+            width: 40%;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .split-layout .text-content {
+            width: 60%;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .single-img {
+            width: 80%;
+            max-width: 400px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .split-layout { flex-direction: column; }
+            .split-layout img, .split-layout .text-content { width: 100%; }
+            .quiz-options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="page active">
+        <img src="https://png.pngtree.com/png-vector/20241211/ourlarge/pngtree-rose-flower-isolated-on-transparent-background-elegant-red-png-image_14708276.png" class="rose-img" alt="Rose">
+        <h2>Only Tanya's close one can visit 🤫</h2>
+        <input type="number" id="bdate">
+        <input type="number" id="byear">
+        <br>
+        <button onclick="checkLogin()">Enter ❤️</button>
+    </div>
+
+    <div id="page2" class="page">
+        <h2>What is Tanya's Favourite Dish? 🍽️</h2>
+        <div class="quiz-options">
+            <div class="option-card" onclick="selectDish('aloo', this)">
+                <img src="https://static.toiimg.com/thumb/53109843.cms?imgsize=244340&width=800&height=800" alt="Aloo Paratha">
+                <h3>Aloo Paratha</h3>
+            </div>
+            <div class="option-card" onclick="selectDish('chole', this)">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyta2FEc05FPDkoHtzey9a8nmlgumGb7lDew&s" alt="Chole Bhature">
+                <h3>Chole Bhature</h3>
+            </div>
+            <div class="option-card" onclick="selectDish('paneer', this)">
+                <img src="https://img-global.cpcdn.com/recipes/f632ecf92273f2cb/680x781cq80/%E0%A4%AA%E0%A4%A8%E0%A4%B0-%E0%A4%95-%E0%A4%B8%E0%A4%AC%E0%A4%9C-paneer-ki-sabzi-recipe-in-hindi-%E0%A4%B0%E0%A4%B8%E0%A4%AA-%E0%A4%AE%E0%A4%96%E0%A4%AF-%E0%A4%A4%E0%A4%B8%E0%A4%B5%E0%A4%B0.jpg" alt="Paneer">
+                <h3>Paneer</h3>
+            </div>
+            <div class="option-card" onclick="selectDish('both', this)">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOyEPlP6wBJ0SdOI5HlvzcnOv5NofTVa7aQA&s" alt="Aloo Paratha & Paneer">
+                <h3>Aloo Paratha & Paneer Both</h3>
+            </div>
+        </div>
+        <button onclick="checkDish()">Next ➡️</button>
+    </div>
+
+    <div id="page3" class="page">
+        <h2>What is Tanya's Favourite Colour? 🎨</h2>
+        <div class="color-options">
+            <div class="color-btn" style="background-color: red;" onclick="selectColor('red', this)"></div>
+            <div class="color-btn" style="background-color: black;" onclick="selectColor('black', this)"></div>
+            <div class="color-btn" style="background-color: #ffd32a;" onclick="selectColor('yellow', this)"></div>
+            <div class="color-btn" style="background-color: #ff9ff3;" onclick="selectColor('pink', this)"></div>
+        </div>
+        <button onclick="checkColor()">Next ➡️</button>
+    </div>
+
+    <div id="page4" class="page">
+        <h1>When topic is Tanya ✨</h1>
+        <div class="split-layout">
+            <img src="kamna.png" alt="Tanya's Pic">
+            <div class="text-content">
+                <p>Tanya sirf meri girlfriend nahi, meri zindagi ka sabse khubsurat hissa hai 💖, aur uski khubsurati ko lafzon mein baandhna sach mein thoda mushkil hai ✨. Sabse pehle baat uski aankhon ki 👀... uski aankhein itni pyaari aur gehri hain ki jab woh mujhe ek tak dekhti hai, toh lagta hai jaise waqt wahin tham gaya ho ⏳ aur unmein bas doob jaane ka dil karta hai 🌊.</p>
+                <p>Uske lips itne soft aur pyaare hain 💋 ki uski ek choti si muskurahat mera poora din bana deti hai 😊. Waise toh western outfits mein woh kisi modern diva ki tarah qayamat lagti hai 👗 aur uska swag aur cuteness alag hi level par hota hai 😎, par asali jaadu toh tab chalta hai jab woh traditional kapde pehanti hai 🥻. Bindi, jhumke aur suit ya saree mein jab woh saamne aati hai, toh uski saadgi aur nazaakat uski khubsurati ko hazar guna badha deti hai ✨, aur main bas use hi dekhta reh jata hoon 😍.</p>
+                <p>Uski aawaz ki mithas 🎶, uski bachkani harkatein 🧸, aur uski maturity ka woh perfect balance ⚖️ mujhe uska aur deewana bana deta hai ❤️. Main khud ko bohot lucky manta hoon ki Tanya meri zindagi mein hai 🧿, aur Khuda se bas yahi dua hai ki uske chehre ki yeh pyaari si muskurahat hamesha aise hi barkarar rahe 🤲💕.</p>
+            </div>
+        </div>
+        <button onclick="nextPage('page5')">Next ➡️</button>
+    </div>
+
+    <div id="page5" class="page">
+        <h1>Topic is your Eyes 👀</h1>
+        <img src="eyes.jpeg" class="single-img" alt="Her Eyes">
+        <p style="font-size: 1.1em; line-height: 1.6; margin: 20px 0;">Tumhari aankhein kisi khoobsurat khwaab ki tarah hain ✨, jinmein ek aisi gehrayi hai jo mujhe khud se door le jaati hai 🌌. Jab tum mujhse nazrein milati ho, toh lagta hai jaise duniya ki saari baatein khamosh ho gayi hain 🤫 aur sirf tumhari aankhein hi mujhse guftagu kar rahi hain 👁️👁️. Inmein wahi chamak hai jo raat ke andhere mein sitaron ki hoti hai 🌟, aur jab tum muskurati ho, toh tumhari aankhon ki wo masoomiyat mere dil ko sukoon de deti hai 🕊️. Sach toh ye hai ki mujhe tumse zyada tumhari in bolti hui aankhon se ishq hai ❤️, jo bina kahe hi sab kuch bayaan kar deti hain 💫.</p>
+        <br><br><br>
+        <button onclick="nextPage('page6')">Ruko ruko avi khatam nhi hua mujhpe tap kro or kuch dekhoo 😉</button>
+    </div>
+
+    <div id="page6" class="page">
+        <img src="https://png.pngtree.com/png-clipart/20250213/original/pngtree-luxurious-red-rose-bouquet-png-image_20426842.png" class="single-img" style="max-width: 300px;" alt="Bouquet">
+        <h1>I Love Uuu Babyyy ❤️</h1>
+        <h2 style="font-family: 'Poppins', sans-serif; font-size: 1.2em; color: #333;">Yeh pyara saa phool merii phool jaise jaan k liye 🌹🥰</h2>
+    </div>
+
+    <script>
+        let selectedDish = "";
+        let selectedColor = "";
+
+        function nextPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function checkLogin() {
+            let date = document.getElementById('bdate').value;
+            let year = document.getElementById('byear').value;
+            if(date === "20" && year === "2005") {
+                nextPage('page2');
+            } else {
+                alert("Incorrect details! You can't access it.");
+            }
+        }
+
+        function selectDish(dish, element) {
+            selectedDish = dish;
+            document.querySelectorAll('.option-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function checkDish() {
+            if(selectedDish === "both") {
+                nextPage('page3');
+            } else {
+                alert("You can't access it. Think again! 😠");
+            }
+        }
+
+        function selectColor(color, element) {
+            selectedColor = color;
+            document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function checkColor() {
+            if(selectedColor === "pink") {
+                nextPage('page4');
+            } else {
+                alert("Wrong! You can't access it. 😒");
+            }
+        }
+    </script>
+</body>
+</html>
